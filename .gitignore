@@ -1,0 +1,4 @@
+.env
+*.key
+.vscode/
+.DS_Store

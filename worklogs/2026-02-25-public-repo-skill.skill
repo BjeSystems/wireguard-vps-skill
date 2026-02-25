@@ -1,0 +1,26 @@
+# SKILL: Publish anonymized WireGuard VPS skill
+
+## Purpose
+
+Extract a public repo from internal WireGuard provisioning work: skill + human/agent docs, all sanitized.
+
+## Steps
+
+1. Create new project (e.g. wireguard-vps-skill) in ~/projects/.
+2. Add structure: README.md, docs/skills/<name>/SKILL.md, project-context.md, .gitignore, worklogs/.
+3. Write SKILL.md: procedural steps with placeholders (VPS_IP, VPS_USER, MAIN_IF). No real IPs, hostnames, keys, passwords.
+4. Write README.md: human-facing quick guide; reference agent skill path.
+5. Generate worklogs (this .skill + .md).
+6. Scan repo for secrets: grep -rE '([0-9]{1,3}\.){3}[0-9]{1,3}|password|secret|api_key|token|\.key|R[A-Za-z0-9+/]{42}=' --include='*.md' --include='*.skill' . 2>/dev/null; exclude .git. Remove or redact any matches.
+7. git add, commit (e.g. docs: public wireguard vps skill), push to new public remote.
+
+## Sanitization rules
+
+- No real IPs, hostnames, or geographic hints.
+- No passwords, API keys, tokens.
+- No WireGuard private or public keys (use "contents of server_private.key" or "generated on your server").
+- Interface name: use MAIN_IF or "eth0/ens1" as generic examples.
+
+## Stage transitions
+
+0. Sync (parent repo clean). 1. Definition. 2. Architecture (files, sanitization). 3. Plan. 4. Implementation. 5. Validation (secret scan). 6. Commit and push public.
